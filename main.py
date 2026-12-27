@@ -54,7 +54,9 @@ def main(output_path: Path = DEFAULT_OUTPUT) -> None:
             tmp.write(payload)
             tmp.flush()
             os.fsync(tmp.fileno())
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, output_path)
+        os.chmod(output_path, 0o644)
         tmp_path = None
     except OSError as exc:
         print(
